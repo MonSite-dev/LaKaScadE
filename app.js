@@ -25,11 +25,11 @@ document.addEventListener("DOMContentLoaded", function() {
                 5: [{start: 12, end: 15}, {start: 19, end: 22}], // Vendredi
                 6: [{start: 12, end: 15}, {start: 19, end: 22}]  // Samedi
             };
-// --- HORAIRE EXCEPTIONNEL : 11 NOVEMBRE ---
-            if (now.getMonth() === 10 && now.getDate() === 11) {
-                schedule[3] = [{start: 12, end: 15}]; // Mercredi 11 nov : Ouvert UNIQUEMENT le midi
+            // --- FERMETURES EXCEPTIONNELLES : MERCREDIS 9 & 16 DÉCEMBRE 2026 ---
+            if (now.getFullYear() === 2026 && now.getMonth() === 11 && [8, 9, 15, 16].includes(now.getDate())) {
+                schedule[3] = []; // Fermé toute la journée les mercredis 9 et 16 décembre
             }
-            // ------------------------------------------
+            // -------------------------------------------------------------------
 
             const todayHours = schedule[day] || [];
             let isOpen = false;
